@@ -1,0 +1,6 @@
+# Python dependencies for running the LLM generation pipeline
+# Google Agent Development Kit provides multi‑agent orchestration
+google-adk
+
+# OpenAI Python client for GPT‑5 integration
+openai

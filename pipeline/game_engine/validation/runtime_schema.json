@@ -1,0 +1,344 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Engine Runtime Level Schema",
+  "type": "object",
+  "required": [
+    "level"
+  ],
+  "properties": {
+    "level": {
+      "type": "object",
+      "required": [
+        "spawn",
+        "goal"
+      ],
+      "properties": {
+        "spawn": {
+          "type": "object",
+          "required": [
+            "x",
+            "y"
+          ],
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          }
+        },
+        "goal": {
+          "type": "object",
+          "required": [
+            "x",
+            "y"
+          ],
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          }
+        },
+        "platforms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "x",
+              "y",
+              "w",
+              "h"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "w": {
+                "type": "number",
+                "minimum": 1
+              },
+              "h": {
+                "type": "number",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "checkpoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "x",
+              "y",
+              "w",
+              "h"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "w": {
+                "type": "number",
+                "minimum": 1
+              },
+              "h": {
+                "type": "number",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "killZones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "x",
+              "y",
+              "w",
+              "h"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "w": {
+                "type": "number",
+                "minimum": 1
+              },
+              "h": {
+                "type": "number",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "physics": {
+          "type": "object",
+          "properties": {
+            "gravityY": {
+              "type": "number"
+            }
+          }
+        },
+        "player": {
+          "type": "object",
+          "properties": {
+            "runSpeed": {
+              "type": "number"
+            },
+            "jumpSpeed": {
+              "type": "number"
+            },
+            "maxAirJumps": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "dash": {
+              "type": "boolean"
+            }
+          }
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            }
+          }
+        },
+        "doors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "x",
+              "y",
+              "w",
+              "h"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "w": {
+                "type": "number",
+                "minimum": 1
+              },
+              "h": {
+                "type": "number",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "triggers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "x",
+              "y",
+              "w",
+              "h"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "w": {
+                "type": "number",
+                "minimum": 1
+              },
+              "h": {
+                "type": "number",
+                "minimum": 1
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "action": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "collectibles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "x",
+              "y"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "w": {
+                "type": "number",
+                "minimum": 1
+              },
+              "h": {
+                "type": "number",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "movers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "x",
+              "y",
+              "w",
+              "h",
+              "toX",
+              "toY"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "w": {
+                "type": "number",
+                "minimum": 1
+              },
+              "h": {
+                "type": "number",
+                "minimum": 1
+              },
+              "toX": {
+                "type": "number"
+              },
+              "toY": {
+                "type": "number"
+              },
+              "durationMs": {
+                "type": "number"
+              },
+              "yoyo": {
+                "type": "boolean"
+              },
+              "holdMs": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "enemies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "x",
+              "y"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "w": {
+                "type": "number",
+                "minimum": 1
+              },
+              "h": {
+                "type": "number",
+                "minimum": 1
+              },
+              "kind": {
+                "type": "string"
+              },
+              "patrol": {
+                "type": "object"
+              },
+              "chase": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "name": "Demo: 2 Levels with Health, Combat and Bouncepads",
+    "seed": 1337,
+    "mode": "test",
+    "rulesPreset": "metroidvania_health",
+    "interactionPolicyPreset": "classic_platformer",
+    "worldModules": [
+      "behaviours/bouncePad.js",
+      "systems/combat.js",
+      "entities/npcHealer.js"
+    ],
+    "systems": [
+      {
+        "name": "CombatSystem",
+        "config": {
+          "fireKey": "KeyK",
+          "projectileSpeed": 220,
+          "cooldownTicks": 12,
+          "bulletSize": { "w": 6, "h": 4 }
+        }
+      }
+    ]
+  },
+  "levels": [
+    {
+      "meta": { "name": "World 1‑1" },
+      "spawn": { "x": 64, "y": 64 },
+      "goal":  { "x": 1080, "y": 64 },
+      "player": {
+        "preset": "doublejump"
+      },
+      "platforms": [
+        { "x": 0, "y": 220, "w": 1200, "h": 24 },
+        { "x": 200, "y": 180, "w": 80, "h": 12, "behaviours": [ { "name": "BouncePad", "vy": -520, "cooldownTicks": 8 } ] },
+        { "x": 420, "y": 170, "w": 80, "h": 12 },
+        { "x": 640, "y": 155, "w": 80, "h": 12, "behaviours": [ { "name": "BouncePad", "vy": -460, "cooldownTicks": 8 } ] }
+      ],
+      "movers": [
+        { "id": "mv1", "x": 320, "y": 200, "w": 64, "h": 12, "path": [ { "x": 320, "y": 200 }, { "x": 520, "y": 200 } ], "speed": 60 }
+      ],
+      "enemies": [
+        { "type": "patrol", "x": 500, "y": 200, "w": 24, "h": 24, "opts": { "left": 480, "right": 560, "speed": 28 } },
+        { "type": "chase",  "x": 760, "y": 200, "w": 24, "h": 24, "opts": { "speed": 30, "range": 180 } }
+      ],
+      "customEntities": [
+        { "type": "NpcHealer", "x": 600, "y": 208, "amount": 4, "consumeSelf": true, "useKey": "KeyE", "tags": ["npc"] }
+      ],
+      "checkpoints": [ { "x": 720, "y": 208, "w": 16, "h": 16 } ],
+      "killZones": [
+        { "x": 0, "y": 244, "w": 2000, "h": 200 }
+      ]
+    },
+    {
+      "meta": { "name": "World 1‑2" },
+      "spawn": { "x": 64, "y": 64 },
+      "goal":  { "x": 1200, "y": 64 },
+      "player": {
+        "preset": "doublejump"
+      },
+      "platforms": [
+        { "x": 0,   "y": 220, "w": 1400, "h": 24 },
+        { "x": 250, "y": 180, "w": 80, "h": 12, "behaviours": [ { "name": "BouncePad", "vy": -500, "cooldownTicks": 8 } ] },
+        { "x": 530, "y": 160, "w": 80, "h": 12 },
+        { "x": 800, "y": 140, "w": 80, "h": 12, "behaviours": [ { "name": "BouncePad", "vy": -560, "cooldownTicks": 8 } ] }
+      ],
+      "movers": [
+        { "id": "mv2", "x": 680, "y": 200, "w": 64, "h": 12, "path": [ { "x": 680, "y": 200 }, { "x": 680, "y": 120 } ], "speed": 50 }
+      ],
+      "enemies": [
+        { "type": "patrol", "x": 600, "y": 200, "w": 24, "h": 24, "opts": { "left": 560, "right": 740, "speed": 26 } },
+        { "type": "patrol", "x": 1000, "y": 200, "w": 24, "h": 24, "opts": { "left": 980, "right": 1060, "speed": 22 } }
+      ],
+      "customEntities": [
+        { "type": "NpcHealer", "x": 780, "y": 208, "amount": 6, "consumeSelf": true, "useKey": "KeyE", "tags": ["npc"] }
+      ],
+      "checkpoints": [ { "x": 900, "y": 208, "w": 16, "h": 16 } ],
+      "killZones": [
+        { "x": 0, "y": 244, "w": 2000, "h": 200 }
+      ]
+    }
+  ],
+  "level": { "__use": "levels[0]" }
+}
